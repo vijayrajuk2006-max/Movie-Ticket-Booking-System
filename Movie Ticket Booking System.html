@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Movie Ticket Booking System</title>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial,sans-serif;
+}
+
+body{
+background:#f4f6f9;
+}
+
+header{
+background:#8e44ad;
+color:white;
+padding:15px;
+text-align:center;
+}
+
+.container{
+width:90%;
+margin:auto;
+padding:20px;
+}
+
+.booking-box{
+background:white;
+padding:20px;
+border-radius:10px;
+box-shadow:0 3px 10px rgba(0,0,0,0.1);
+}
+
+select{
+width:100%;
+padding:10px;
+margin:10px 0;
+border:1px solid #ccc;
+border-radius:5px;
+}
+
+.seats{
+display:grid;
+grid-template-columns:repeat(5,1fr);
+gap:10px;
+margin:20px 0;
+}
+
+.seat{
+background:#3498db;
+color:white;
+padding:15px;
+text-align:center;
+border-radius:5px;
+cursor:pointer;
+}
+
+.seat.selected{
+background:#27ae60;
+}
+
+button{
+padding:10px 15px;
+background:#27ae60;
+color:white;
+border:none;
+border-radius:5px;
+cursor:pointer;
+}
+
+button:hover{
+background:#219150;
+}
+
+.summary{
+margin-top:20px;
+padding:15px;
+background:white;
+border-radius:10px;
+box-shadow:0 3px 10px rgba(0,0,0,0.1);
+}
+
+.cancel{
+background:red;
+margin-left:10px;
+}
+
+.cancel:hover{
+background:darkred;
+}
+</style>
+</head>
+<body>
+
+<header>
+<h1>🎬 Movie Ticket Booking System</h1>
+</header>
+
+<div class="container">
+
+<div class="booking-box">
+
+<label>Select Movie</label>
+<select id="movie">
+<option value="250">Avengers - ₹250</option>
+<option value="200">Spider-Man - ₹200</option>
+<option value="180">Kick - ₹180</option>
+<option value="220">Maharshi - ₹220</option>
+</select>
+
+<label>Select Show Time</label>
+<select id="time">
+<option>10:00 AM</option>
+<option>1:00 PM</option>
+<option>4:00 PM</option>
+<option>8:00 PM</option>
+</select>
+
+<h3>Select Seats</h3>
+
+<div class="seats" id="seatContainer"></div>
+
+<button onclick="bookTickets()">Book Tickets</button>
+
+</div>
+
+<div class="summary">
+<h2>Booking Summary</h2>
+<p id="summary">No booking yet.</p>
+</div>
+
+</div>
+
+<script>
+
+const seatContainer =
+document.getElementById("seatContainer");
+
+let selectedSeats = [];
+
+for(let i=1;i<=20;i++){
+
+let seat=document.createElement("div");
+
+seat.classList.add("seat");
+
+seat.innerText=i;
+
+seat.onclick=function(){
+
+if(seat.classList.contains("selected")){
+
+seat.classList.remove("selected");
+
+selectedSeats=
+selectedSeats.filter(s=>s!=i);
+
+}else{
+
+seat.classList.add("selected");
+
+selectedSeats.push(i);
+}
+};
+
+seatContainer.appendChild(seat);
+}
+
+function bookTickets(){
+
+if(selectedSeats.length===0){
+
+alert("Please select seats");
+
+return;
+}
+
+let movieSelect =
+document.getElementById("movie");
+
+let movieName =
+movieSelect.options[movieSelect.selectedIndex]
+.text.split(" - ")[0];
+
+let price =
+parseInt(movieSelect.value);
+
+let time =
+document.getElementById("time").value;
+
+let total =
+price * selectedSeats.length;
+
+document.getElementById("summary").innerHTML=
+`
+<b>Movie:</b> ${movieName}<br>
+<b>Show Time:</b> ${time}<br>
+<b>Seats:</b> ${selectedSeats.join(", ")}<br>
+<b>Total Amount:</b> ₹${total}<br><br>
+
+<button class="cancel"
+onclick="cancelBooking()">
+Cancel Booking
+</button>
+`;
+}
+
+function cancelBooking(){
+
+selectedSeats=[];
+
+document.querySelectorAll(".seat")
+.forEach(seat=>{
+seat.classList.remove("selected");
+});
+
+document.getElementById("summary")
+.innerHTML="No booking yet.";
+}
+
+</script>
+
+</body>
+</html>
